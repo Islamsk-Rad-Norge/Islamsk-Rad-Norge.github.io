@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="no"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Bønnetider Open API – åpne data for bønnetider, lokasjoner og Hijrikalender i Norge.">
+<meta name="theme-color" content="#173f36"><title>Bønnetider Open API</title>
+<link rel="stylesheet" href="/assets/css/style.css"></head><body>
+<header class="topbar"><a class="brand" href="/"><span class="brand-mark">☾</span><span><strong>BØNNETIDER</strong><small>ISLAMSK RÅD NORGE</small></span></a>
+<nav><a href="#api">API</a><a href="#data">Datasett</a><a href="#examples">Eksempler</a><a href="#about">Om</a></nav></header>
+<main>
+<section class="hero"><div class="eyebrow">ÅPNE DATA · NORGE</div><h1>Bønnetider<br><em>Open API</em></h1>
+<p>Standardiserte åpne og tilgjengelige data for bønnetider, lokasjoner og Hijrikalender i Norge.</p>
+<div class="pills"><span>Public API</span><span>JSON</span><span>HTTPS</span><span>v1</span></div><a class="primary" href="#api">Utforsk API-et <span>→</span></a></section>
+<section class="section" id="data"><div class="section-heading"><div><div class="eyebrow">DATAKATALOG</div><h2>Dataene du trenger</h2></div><p>Statiske filer som kan hentes direkte uten API-nøkkel.</p></div>
+<div class="cards">
+<article class="card"><div class="icon">◷</div><h3>Bønnetider</h3><p>Månedlige beregninger for norske lokasjoner, fordelt på nord- og sørmetode.</p><a href="/api/v3/bonnetid/2027/sor/NO0301-202701.json">Se eksempeldata ↗</a></article>
+<article class="card"><div class="icon">⌖</div><h3>Lokasjoner</h3><p>Kommuner, koordinater, beregningsmetoder og kartreferanser.</p><a href="/api/v3/locations/location_t.json">Åpne locations JSON ↗</a></article>
+<article class="card"><div class="icon">▦</div><h3>Hijrikalender</h3><p>Hijrimåneder og mapping mellom Hijridatoer og gregorianske datoer.</p><a href="/api/v3/hijri/hijri_month.json">Åpne Hijri-data ↗</a></article></div></section>
+<section class="section api-section" id="api"><div class="eyebrow">API-REFERANSE</div><h2>Enkel og forutsigbar URL-struktur</h2><p>Hent én lokasjon og én måned om gangen. Alle endepunktene er offentlige GET-ressurser.</p>
+<div class="codebox"><div class="code-label">SØR · 2027 · OSLO</div><code>https://open-api.bonnetid.no/api/v3/bonnetid/2027/sor/NO0301-202701.json</code><button data-copy="https://open-api.bonnetid.no/api/v3/bonnetid/2027/sor/NO0301-202701.json">Kopier</button></div>
+<div class="codebox"><div class="code-label">NORD · 2027 · BODØ</div><code>https://open-api.bonnetid.no/api/v3/bonnetid/2027/nord/NO1804-202701.json</code><button data-copy="https://open-api.bonnetid.no/api/v3/bonnetid/2027/nord/NO1804-202701.json">Kopier</button></div>
+<section class="section" id="examples"><div class="section-heading"><div><div class="eyebrow">UTVIKLERRESSURSER</div><h2>Kom i gang</h2></div><p>Eksempler på bruk fra nettleser eller applikasjon.</p></div>
+<div class="codebox"><div class="code-label">JAVASCRIPT · FETCH</div><pre><code>const url = "https://open-api.bonnetid.no/api/v3/bonnetid/2027/sor/NO0301-202701.json";
+const response = await fetch(url);
+if (!response.ok) throw new Error(`HTTP ${response.status}`);
+const prayerTimes = await response.json();
+console.log(prayerTimes);</code></pre></div>
+<div class="resource-list">
+<a href="/api/v3/locations/location_t.json"><span><b>Lokasjoner</b><small>Lokasjoner angitt med Kommuner prefikset med NO og koordinater for sentrum av stedet</small></span><span>JSON ↗</span></a>
+<a href="/api/v3/hijri/hijri_month.json"><span><b>Hijri months</b><small>Månedsnavn på norsk, engelsk og arabisk</small></span><span>JSON ↗</span></a>
+<a href="/api/v3/hijri/hijri_date_mapping.json"><span><b>Hijri date mapping</b><small>Beslutning om Hijridato til gregoriansk dato</small></span><span>JSON ↗</span></a>
+<a href="/api/v3/hijri/hijri_site_text.json"><span><b>Hijriavtale tekst</b><small>Avtaletekst for hijrikalender</small></span><span>JSON ↗</span></a>
+<a href="/kart/mapNO0301.jpg"><span><b>Location map · Oslo</b><small>Referansepunkter og omkringliggende kommuner</small></span><span>WEBP ↗</span></a>
+<a href="/kart/mapNO1101.jpg"><span><b>Location map · Eigersund</b><small>Referansepunkter og omkringliggende kommuner</small></span><span>WEBP ↗</span></a></div></section>
+<section class="about" id="about"><div class="eyebrow">OM DATAENE</div><h2>Åpne data for bønnetider i Norge</h2>
+<p>Bonnetider Open API publiserer datasett for bruk i Bonnetider og andre tjenester. Dataene leveres som statiske JSON- og bildefiler. Kontroller alltid at riktig år, lokasjon og beregningsmetode brukes.</p><a href="/README.md">Les teknisk dokumentasjon →</a></section>
+</main><footer><span>© <span id="year"></span> Islamsk Råd Norge</span><span>Bonnetider Open API · v1</span></footer>
+<script src="https:///assets/js/main.js"></script></body></html>

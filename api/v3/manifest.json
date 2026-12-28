@@ -1,0 +1,42 @@
+{
+  "api_version": "v3",
+  "prayer_time_files": 17184,
+  "prayer_time_bytes": 511879762,
+  "years": {
+    "2024": {
+      "nord": 0,
+      "sor": 1692
+    },
+    "2025": {
+      "nord": 2604,
+      "sor": 1692
+    },
+    "2026": {
+      "nord": 1236,
+      "sor": 3060
+    },
+    "2027": {
+      "nord": 1236,
+      "sor": 3060
+    },
+    "2028": {
+      "nord": 1236,
+      "sor": 3060
+    },
+    "2029": {
+      "nord": 1236,
+      "sor": 3060
+    },
+    "2030": {
+      "nord": 1236,
+      "sor": 3060
+    }
+  },
+  "methods": {
+    "sor": "Sør metoden",
+    "nord": "Nord metoden"
+  },
+  "base_path": "/api/v3",
+  "maps_path": "/kart/",
+  "supporting_files": []
+}

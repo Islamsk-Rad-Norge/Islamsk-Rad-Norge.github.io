@@ -1,0 +1,99 @@
+{
+"hijri_month": [
+	{
+		"hijri_date_month" : 1,
+		"name_short" : "Muharram",
+		"name_long" : "Muharram",
+		"no" : "Muharram – Islamsk Nyttår",
+		"en" : "Muharram –   Islamic new year",
+		"ar" : "محرّم – رأس السنة الهجرية"
+	},
+	{
+		"hijri_date_month" : 2,
+		"name_short" : "Safar",
+		"name_long" : "Safar",
+		"no" : "Safar",
+		"en" : "Safar",
+		"ar" : "صفر"
+	},
+	{
+		"hijri_date_month" : 3,
+		"name_short" : "Rabi I",
+		"name_long" : "Rabi al-Awal",
+		"no" : "Rabi al-Awal",
+		"en" : "Rabi al-Awal",
+		"ar" : "ربيع الأول"
+	},
+	{
+		"hijri_date_month" : 4,
+		"name_short" : "Rabi II",
+		"name_long" : "Rabi at-thani",
+		"no" : "Rabi at-thani",
+		"en" : "Rabi at-thani",
+		"ar" : "ربيع الآخر"
+	},
+	{
+		"hijri_date_month" : 5,
+		"name_short" : "Jumada ",
+		"name_long" : "Jumadi al-Awwal",
+		"no" : "Jumadi al-Awwal",
+		"en" : "Jumadi al-Awwal",
+		"ar" : "جمادى الأولى"
+	},
+	{
+		"hijri_date_month" : 6,
+		"name_short" : "Jumada II",
+		"name_long" : "Jumadi al-Thani",
+		"no" : "Jumadi al-Thani",
+		"en" : "Jumadi al-Thani",
+		"ar" : "جمادى الآخرة "
+	},
+	{
+		"hijri_date_month" : 7,
+		"name_short" : "Rajab",
+		"name_long" : "Rajab",
+		"no" : "Rajab",
+		"en" : "Rajab",
+		"ar" : "رجب"
+	},
+	{
+		"hijri_date_month" : 8,
+		"name_short" : "Sha'ban",
+		"name_long" : "Sha'ban",
+		"no" : "Sha'ban",
+		"en" : "Sha'ban",
+		"ar" : "شعبان"
+	},
+	{
+		"hijri_date_month" : 9,
+		"name_short" : "Ramadan",
+		"name_long" : "Ramadan",
+		"no" : "Ramadan – Fastemåneden",
+		"en" : "Ramadan – The month of fast",
+		"ar" : "رمضان – شهر الصيام"
+	},
+	{
+		"hijri_date_month" : 10,
+		"name_short" : "Shawwal",
+		"name_long" : "Shawwal",
+		"no" : "Shawwal - Eid ul-Fitr",
+		"en" : "Shawwal - Eid ul-Fitr",
+		"ar" : "شوال – عيد الفطر"
+	},
+	{
+		"hijri_date_month" : 11,
+		"name_short" : "Dhul Qa’da",
+		"name_long" : "Dhul Qa’da",
+		"no" : "Dhul Qa’da",
+		"en" : "Dhul Qa’da",
+		"ar" : "ذو القعدة"
+	},
+	{
+		"hijri_date_month" : 12,
+		"name_short" : "Dhul-hijja",
+		"name_long" : "Dhul-hijja",
+		"no" : "Dhul-hijja – Pilgrimsreisen",
+		"en" : "Dhul-Hijja – Pilgrimage",
+		"ar" : "ذو الحجة – الحج"
+	}
+]}
