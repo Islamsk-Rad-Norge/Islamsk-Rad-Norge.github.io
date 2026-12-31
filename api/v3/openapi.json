@@ -1,0 +1,1124 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Bønnetid Open API",
+    "version": "3.0.0",
+    "description": "Åpne data fra Islamsk Råd Norge: bønnetider, lokasjoner og hijrikalender for Norge.\n\nAlt er GET, svarene er JSON, og du trenger ingen API-nøkkel. Dataene ligger som ferdige filer, så en adresse uten fil gir HTTP 404 med en HTML-side.\n\nKlokkeslett er lokal norsk tid (HH:MM), med sommertid der den gjelder.",
+    "contact": {
+      "name": "Islamsk Råd Norge",
+      "url": "https://irn.no",
+      "email": "post@irn.no"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://open-api.bonnetid.no"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Bønnetider",
+      "description": "Én fil per sted, metode og måned"
+    },
+    {
+      "name": "Lokasjoner",
+      "description": "Kommuner med koordinater, metode og kart"
+    },
+    {
+      "name": "Datoer",
+      "description": "Gregorianske datoer med hijridato og merkedager"
+    },
+    {
+      "name": "Hijri-tabeller",
+      "description": "Tabellene datoene bygger på"
+    },
+    {
+      "name": "Katalog",
+      "description": "Hva som finnes i API-et"
+    }
+  ],
+  "paths": {
+    "/api/v3/bonnetid/{year}/{method}/{location_iso}-{year_month}.json": {
+      "get": {
+        "tags": [
+          "Bønnetider"
+        ],
+        "operationId": "getPrayerTimes",
+        "summary": "Bønnetider for én måned",
+        "description": "Alle dagene i måneden for ett sted. `year` og de fire første sifrene i `year_month` må være samme år.\n\nMetoden som gjelder for stedet, står i `prayer_method` hos lokasjonen: 3 er sør, 2 er nord. Fra 2027 finnes nord-filer for alle steder, mens sør-filer finnes for stedene som bruker sør. Tidligere år dekker færre steder.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/year"
+          },
+          {
+            "$ref": "#/components/parameters/method"
+          },
+          {
+            "$ref": "#/components/parameters/location_iso"
+          },
+          {
+            "$ref": "#/components/parameters/year_month"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PrayerTimeDay"
+                  }
+                },
+                "example": [
+                  {
+                    "location": "181",
+                    "date": "2027-01-01",
+                    "district_code": "NO0301",
+                    "kommune": "Oslo",
+                    "istiwa_noon": "12:20",
+                    "duhr": "12:25",
+                    "asr": "13:34",
+                    "shadow_1x": "13:15",
+                    "shadow_2x": "13:34",
+                    "wusta_noon_sunset": "13:51",
+                    "asr_endtime": "15:00",
+                    "ghrub_sunset": "15:21",
+                    "maghrib": "15:26",
+                    "isha": "17:40",
+                    "shafaqal_ahmar_end_redlight": "17:40",
+                    "shafaqal_abyadh_end_whitelight": "18:05",
+                    "muntasafallayl_midnight": "00:20",
+                    "fajr_sadiq": "06:51",
+                    "fajr": "06:51",
+                    "fajr_endtime": "09:16",
+                    "shuruq_sunrise": "09:18",
+                    "laylat_falakia_one3rd": "21:20",
+                    "laylat_falakia_two3rd": "03:19",
+                    "laylatal_shariea_one3rd": "20:31",
+                    "laylatal_shariea_two3rd": "01:41",
+                    "prayer_after_sunrise": "09:40",
+                    "altitude_noon": null,
+                    "altitude_midnight": null,
+                    "sun_shadow_noon": "8.109879",
+                    "sun_shadow_wusta": "11.463838",
+                    "elevation_noon": "7.029453",
+                    "elevation_asrwusta": "4.985339",
+                    "elevation_shadow_1x": "6.268428",
+                    "elevation_shadow_2x": "5.654937",
+                    "elevation_midnight": "-53.066060"
+                  }
+                ]
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v3/locations/location_t.json": {
+      "get": {
+        "tags": [
+          "Lokasjoner"
+        ],
+        "operationId": "listLocations",
+        "summary": "Alle lokasjoner",
+        "description": "Hele lokasjonstabellen i én fil.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "location_t"
+                  ],
+                  "properties": {
+                    "location_t": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Location"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/locations/{location_iso}.json": {
+      "get": {
+        "tags": [
+          "Lokasjoner"
+        ],
+        "operationId": "getLocation",
+        "summary": "Én lokasjon",
+        "description": "Samme rad som i tabellen, for ett sted.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/location_iso"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Location"
+                },
+                "example": {
+                  "location_iso": "NO0301",
+                  "location_name": "Oslo",
+                  "lat_n_s": 59.972397,
+                  "long_e_w": 10.775729,
+                  "location_info": "Oslo",
+                  "fylke_name": "03 - Oslo",
+                  "kommune_name": "Oslo",
+                  "country_name": null,
+                  "location_map": null,
+                  "kommune_no": "0301",
+                  "asr_method": "0",
+                  "prayer_method": 3,
+                  "extremeperiod_start": null,
+                  "extremeperiod_end": null,
+                  "extremeperiod_startdate": null,
+                  "extremeperiod_enddate": null,
+                  "height": null
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/kart/map{location_iso}.jpg": {
+      "get": {
+        "tags": [
+          "Lokasjoner"
+        ],
+        "operationId": "getLocationMap",
+        "summary": "Kart over stedet",
+        "description": "Kartbilde (JPEG). Finnes for alle steder unntatt Svalbard (NO2100).",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/location_iso"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v3/dates/special/{date_year}.json": {
+      "get": {
+        "tags": [
+          "Datoer"
+        ],
+        "operationId": "listSpecialDates",
+        "summary": "Merkedagene i et år",
+        "description": "Månedsstarter og merkedager i et gregoriansk år. Tilsvarer `/dates/special/{år}/` i api.bonnetid.no, men uten nøkkel. De fire første feltene heter det samme; navn på engelsk og arabisk er lagt til.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/date_year"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Date"
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v3/dates/{date_year}/{month}.json": {
+      "get": {
+        "tags": [
+          "Datoer"
+        ],
+        "operationId": "listDates",
+        "summary": "Alle datoene i en måned",
+        "description": "Hver dag med hijridato. Tilsvarer `/dates/{år}/{måned}/` i api.bonnetid.no, men uten nøkkel. Dekker 2020-08-20 til 2031-04-21.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/date_year"
+          },
+          {
+            "$ref": "#/components/parameters/month"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Date"
+                  }
+                },
+                "example": [
+                  {
+                    "gregorian_date": "2027-02-08",
+                    "hijri_month_text": "Ramadan",
+                    "hijri_date": "1448-9-1",
+                    "special_date_name": "Ramadan – Fastemåneden",
+                    "special_date_name_en": "Ramadan – The month of fast",
+                    "special_date_name_ar": "رمضان – شهر الصيام"
+                  }
+                ]
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/api/v3/hijri/hijri_date_mapping.json": {
+      "get": {
+        "tags": [
+          "Hijri-tabeller"
+        ],
+        "operationId": "listMonthStarts",
+        "summary": "Første dag i hver hijrimåned",
+        "description": "Vedtatt gregoriansk dato for den første dagen i hver måned.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "hijri_date_mapping"
+                  ],
+                  "properties": {
+                    "hijri_date_mapping": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/MonthStart"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/hijri/hijri_month.json": {
+      "get": {
+        "tags": [
+          "Hijri-tabeller"
+        ],
+        "operationId": "listHijriMonths",
+        "summary": "Månedsnavn",
+        "description": "De tolv månedene på norsk, engelsk og arabisk.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "hijri_month"
+                  ],
+                  "properties": {
+                    "hijri_month": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/HijriMonth"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/hijri/hijri_yearly_events.json": {
+      "get": {
+        "tags": [
+          "Hijri-tabeller"
+        ],
+        "operationId": "listYearlyEvents",
+        "summary": "Faste merkedager",
+        "description": "Merkedagene som kommer på samme hijridato hvert år.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "hijri_yearly_events"
+                  ],
+                  "properties": {
+                    "hijri_yearly_events": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/YearlyEvent"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/hijri/hijri_site_text.json": {
+      "get": {
+        "tags": [
+          "Hijri-tabeller"
+        ],
+        "operationId": "listSiteTexts",
+        "summary": "Avtaletekst",
+        "description": "Tekstene om hijrikalenderavtalen, slik hijrikalender.no viser dem.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "hijri_site_text"
+                  ],
+                  "properties": {
+                    "hijri_site_text": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/SiteText"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v3/manifest.json": {
+      "get": {
+        "tags": [
+          "Katalog"
+        ],
+        "operationId": "getManifest",
+        "summary": "Innholdet i API-et",
+        "description": "Antall bønnetidsfiler per år og metode, og hvilke andre filer som finnes.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Manifest"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "year": {
+        "name": "year",
+        "in": "path",
+        "required": true,
+        "description": "År",
+        "schema": {
+          "type": "integer",
+          "minimum": 2024,
+          "maximum": 2030
+        },
+        "example": 2027
+      },
+      "method": {
+        "name": "method",
+        "in": "path",
+        "required": true,
+        "description": "Beregningsmetode: `sor` følger lokal soloppgang og solnedgang i ekstremperioden, `nord` bruker estimerte verdier i ekstremperioden",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "sor",
+            "nord"
+          ]
+        },
+        "example": "sor"
+      },
+      "location_iso": {
+        "name": "location_iso",
+        "in": "path",
+        "required": true,
+        "description": "NO og kommunenummer, for eksempel NO0301 for Oslo",
+        "schema": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}\\d{4}$"
+        },
+        "example": "NO0301"
+      },
+      "year_month": {
+        "name": "year_month",
+        "in": "path",
+        "required": true,
+        "description": "År og måned, ÅÅÅÅMM",
+        "schema": {
+          "type": "string",
+          "pattern": "^\\d{4}(0[1-9]|1[0-2])$"
+        },
+        "example": "202701"
+      },
+      "date_year": {
+        "name": "date_year",
+        "in": "path",
+        "required": true,
+        "description": "Gregoriansk år",
+        "schema": {
+          "type": "integer",
+          "minimum": 2020,
+          "maximum": 2031
+        },
+        "example": 2027
+      },
+      "month": {
+        "name": "month",
+        "in": "path",
+        "required": true,
+        "description": "Måned med to sifre",
+        "schema": {
+          "type": "string",
+          "pattern": "^(0[1-9]|1[0-2])$"
+        },
+        "example": "02"
+      }
+    },
+    "responses": {
+      "NotFound": {
+        "description": "Filen finnes ikke. Sjekk år, metode og sted.",
+        "content": {
+          "text/html": {
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "PrayerTimeDay": {
+        "type": "object",
+        "required": [
+          "location",
+          "date",
+          "district_code",
+          "kommune",
+          "istiwa_noon",
+          "duhr",
+          "asr",
+          "shadow_1x",
+          "shadow_2x",
+          "wusta_noon_sunset",
+          "asr_endtime",
+          "ghrub_sunset",
+          "maghrib",
+          "isha",
+          "shafaqal_ahmar_end_redlight",
+          "shafaqal_abyadh_end_whitelight",
+          "muntasafallayl_midnight",
+          "fajr_sadiq",
+          "fajr",
+          "fajr_endtime",
+          "shuruq_sunrise",
+          "laylat_falakia_one3rd",
+          "laylat_falakia_two3rd",
+          "laylatal_shariea_one3rd",
+          "laylatal_shariea_two3rd",
+          "prayer_after_sunrise",
+          "altitude_noon",
+          "altitude_midnight",
+          "sun_shadow_noon",
+          "sun_shadow_wusta",
+          "elevation_noon",
+          "elevation_asrwusta",
+          "elevation_shadow_1x",
+          "elevation_shadow_2x",
+          "elevation_midnight"
+        ],
+        "properties": {
+          "location": {
+            "type": "string",
+            "description": "Intern id fra den tidligere API-en"
+          },
+          "date": {
+            "type": "string",
+            "description": "Dato",
+            "format": "date"
+          },
+          "district_code": {
+            "type": "string",
+            "description": "Samme verdi som `location_iso`"
+          },
+          "kommune": {
+            "type": "string",
+            "description": "Kommunenavn"
+          },
+          "istiwa_noon": {
+            "type": "string",
+            "description": "Solen på sitt høyeste (istiwa)",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "duhr": {
+            "type": "string",
+            "description": "Dhuhr",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "asr": {
+            "type": "string",
+            "description": "Asr",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "shadow_1x": {
+            "type": "string",
+            "description": "Asr når skyggen er én gang lengden",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "shadow_2x": {
+            "type": "string",
+            "description": "Asr når skyggen er to ganger lengden",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "wusta_noon_sunset": {
+            "type": "string",
+            "description": "Midt mellom solens høyeste punkt og solnedgang",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "asr_endtime": {
+            "type": "string",
+            "description": "Slutt på asr",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "ghrub_sunset": {
+            "type": "string",
+            "description": "Solnedgang",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "maghrib": {
+            "type": "string",
+            "description": "Maghrib",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "isha": {
+            "type": "string",
+            "description": "Isha",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "shafaqal_ahmar_end_redlight": {
+            "type": "string",
+            "description": "Det røde skumringslyset er borte",
+            "pattern": "^[0-2]\\d:[0-5]\\d$",
+            "nullable": true
+          },
+          "shafaqal_abyadh_end_whitelight": {
+            "type": "string",
+            "description": "Det hvite skumringslyset er borte",
+            "pattern": "^[0-2]\\d:[0-5]\\d$",
+            "nullable": true
+          },
+          "muntasafallayl_midnight": {
+            "type": "string",
+            "description": "Midnatt (muntasaf al-layl)",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "fajr_sadiq": {
+            "type": "string",
+            "description": "Fajr sadiq",
+            "pattern": "^[0-2]\\d:[0-5]\\d$",
+            "nullable": true
+          },
+          "fajr": {
+            "type": "string",
+            "description": "Fajr",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "fajr_endtime": {
+            "type": "string",
+            "description": "Slutt på fajr",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "shuruq_sunrise": {
+            "type": "string",
+            "description": "Soloppgang (shuruq)",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "laylat_falakia_one3rd": {
+            "type": "string",
+            "description": "Første tredel av natten, astronomisk natt",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "laylat_falakia_two3rd": {
+            "type": "string",
+            "description": "Andre tredel av natten, astronomisk natt",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "laylatal_shariea_one3rd": {
+            "type": "string",
+            "description": "Første tredel av natten, islamsk natt",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "laylatal_shariea_two3rd": {
+            "type": "string",
+            "description": "Andre tredel av natten, islamsk natt",
+            "pattern": "^[0-2]\\d:[0-5]\\d$",
+            "nullable": true
+          },
+          "prayer_after_sunrise": {
+            "type": "string",
+            "description": "Tidligste bønn etter soloppgang",
+            "pattern": "^[0-2]\\d:[0-5]\\d$"
+          },
+          "altitude_noon": {
+            "type": "string",
+            "description": "Ikke i bruk",
+            "pattern": "^-?\\d+(\\.\\d+)?$",
+            "nullable": true
+          },
+          "altitude_midnight": {
+            "type": "string",
+            "description": "Ikke i bruk",
+            "pattern": "^-?\\d+(\\.\\d+)?$",
+            "nullable": true
+          },
+          "sun_shadow_noon": {
+            "type": "string",
+            "description": "Skyggelengde når solen er høyest",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "sun_shadow_wusta": {
+            "type": "string",
+            "description": "Skyggelengde ved wusta",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "elevation_noon": {
+            "type": "string",
+            "description": "Solhøyde i grader når solen er høyest",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "elevation_asrwusta": {
+            "type": "string",
+            "description": "Solhøyde i grader ved wusta",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "elevation_shadow_1x": {
+            "type": "string",
+            "description": "Solhøyde i grader ved én skyggelengde",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "elevation_shadow_2x": {
+            "type": "string",
+            "description": "Solhøyde i grader ved to skyggelengder",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          },
+          "elevation_midnight": {
+            "type": "string",
+            "description": "Solhøyde i grader ved midnatt",
+            "pattern": "^-?\\d+(\\.\\d+)?$"
+          }
+        }
+      },
+      "Location": {
+        "type": "object",
+        "required": [
+          "location_iso",
+          "location_name",
+          "lat_n_s",
+          "long_e_w",
+          "prayer_method"
+        ],
+        "properties": {
+          "location_iso": {
+            "type": "string",
+            "description": "Id-en som brukes i adressene"
+          },
+          "location_name": {
+            "type": "string",
+            "description": "Navn"
+          },
+          "lat_n_s": {
+            "type": "number",
+            "description": "Breddegrad"
+          },
+          "long_e_w": {
+            "type": "number",
+            "description": "Lengdegrad"
+          },
+          "location_info": {
+            "type": "string",
+            "description": "Tilleggsinformasjon",
+            "nullable": true
+          },
+          "fylke_name": {
+            "type": "string",
+            "description": "Fylke med nummer",
+            "nullable": true
+          },
+          "kommune_name": {
+            "type": "string",
+            "description": "Kommunenavn",
+            "nullable": true
+          },
+          "country_name": {
+            "type": "string",
+            "description": "Land",
+            "nullable": true
+          },
+          "location_map": {
+            "type": "string",
+            "description": "Ikke i bruk. Kart ligger under /kart/",
+            "nullable": true
+          },
+          "kommune_no": {
+            "type": "string",
+            "description": "Kommunenummer",
+            "nullable": true
+          },
+          "asr_method": {
+            "type": "string",
+            "description": "Asr-metode",
+            "nullable": true
+          },
+          "prayer_method": {
+            "type": "integer",
+            "enum": [
+              2,
+              3
+            ],
+            "description": "3 = sør, 2 = nord"
+          },
+          "extremeperiod_start": {
+            "type": "string",
+            "description": "Start på ekstremperioden",
+            "nullable": true
+          },
+          "extremeperiod_end": {
+            "type": "string",
+            "description": "Slutt på ekstremperioden",
+            "nullable": true
+          },
+          "extremeperiod_startdate": {
+            "type": "string",
+            "description": "Startdato for ekstremperioden",
+            "nullable": true
+          },
+          "extremeperiod_enddate": {
+            "type": "string",
+            "description": "Sluttdato for ekstremperioden",
+            "nullable": true
+          },
+          "height": {
+            "type": "number",
+            "nullable": true,
+            "description": "Høyde"
+          }
+        }
+      },
+      "Date": {
+        "type": "object",
+        "required": [
+          "gregorian_date",
+          "hijri_month_text",
+          "hijri_date",
+          "special_date_name",
+          "special_date_name_en",
+          "special_date_name_ar"
+        ],
+        "properties": {
+          "gregorian_date": {
+            "type": "string",
+            "description": "Gregoriansk dato",
+            "format": "date"
+          },
+          "hijri_month_text": {
+            "type": "string",
+            "description": "Navnet på hijrimåneden"
+          },
+          "hijri_date": {
+            "type": "string",
+            "description": "Hijridato som år-måned-dag, uten ledende nuller",
+            "pattern": "^\\d{4}-\\d{1,2}-\\d{1,2}$"
+          },
+          "special_date_name": {
+            "type": "string",
+            "description": "Merkedag på norsk",
+            "nullable": true
+          },
+          "special_date_name_en": {
+            "type": "string",
+            "description": "Merkedag på engelsk",
+            "nullable": true
+          },
+          "special_date_name_ar": {
+            "type": "string",
+            "description": "Merkedag på arabisk",
+            "nullable": true
+          }
+        }
+      },
+      "MonthStart": {
+        "type": "object",
+        "required": [
+          "hijri_date_day",
+          "hijri_date_month",
+          "hijri_date_year",
+          "gregorian_date"
+        ],
+        "properties": {
+          "hijri_date_day": {
+            "type": "integer"
+          },
+          "hijri_date_month": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "hijri_date_year": {
+            "type": "integer"
+          },
+          "gregorian_date": {
+            "type": "string",
+            "format": "date"
+          },
+          "remark": {
+            "type": "string",
+            "description": "Merknad",
+            "nullable": true
+          }
+        }
+      },
+      "HijriMonth": {
+        "type": "object",
+        "required": [
+          "hijri_date_month",
+          "name_short",
+          "name_long",
+          "no",
+          "en",
+          "ar"
+        ],
+        "properties": {
+          "hijri_date_month": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "name_short": {
+            "type": "string"
+          },
+          "name_long": {
+            "type": "string"
+          },
+          "no": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "ar": {
+            "type": "string"
+          }
+        }
+      },
+      "YearlyEvent": {
+        "type": "object",
+        "required": [
+          "hijri_date_month",
+          "hijri_date_day",
+          "no",
+          "en",
+          "ar"
+        ],
+        "properties": {
+          "hijri_date_month": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "hijri_date_day": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 30
+          },
+          "no": {
+            "type": "string"
+          },
+          "en": {
+            "type": "string"
+          },
+          "ar": {
+            "type": "string"
+          }
+        }
+      },
+      "SiteText": {
+        "type": "object",
+        "required": [
+          "section",
+          "slug",
+          "sort_order"
+        ],
+        "properties": {
+          "section": {
+            "type": "string"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "sort_order": {
+            "type": "integer"
+          },
+          "title_no": {
+            "type": "string",
+            "nullable": true
+          },
+          "title_en": {
+            "type": "string",
+            "nullable": true
+          },
+          "title_ar": {
+            "type": "string",
+            "nullable": true
+          },
+          "body_no": {
+            "type": "string",
+            "nullable": true
+          },
+          "body_en": {
+            "type": "string",
+            "nullable": true
+          },
+          "body_ar": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "Manifest": {
+        "type": "object",
+        "required": [
+          "api_version",
+          "prayer_time_files",
+          "years"
+        ],
+        "properties": {
+          "api_version": {
+            "type": "string"
+          },
+          "prayer_time_files": {
+            "type": "integer"
+          },
+          "prayer_time_bytes": {
+            "type": "integer"
+          },
+          "years": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "nord": {
+                  "type": "integer"
+                },
+                "sor": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "methods": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "locations": {
+            "type": "integer"
+          },
+          "hijri_dates": {
+            "type": "object",
+            "properties": {
+              "first": {
+                "type": "string",
+                "format": "date"
+              },
+              "last": {
+                "type": "string",
+                "format": "date"
+              }
+            }
+          },
+          "base_path": {
+            "type": "string"
+          },
+          "maps_path": {
+            "type": "string"
+          },
+          "openapi": {
+            "type": "string"
+          },
+          "supporting_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

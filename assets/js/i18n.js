@@ -1,0 +1,42 @@
+// Tekstene på de tre språkene. Den norske teksten står også i HTML-en, for søkemotorer og uten JavaScript.
+export const T = {
+  nb: {},
+  en: {
+    title: 'Bønnetid Open API', brandSub: 'Islamic Council Norway', langAria: 'Language', themeAria: 'Switch light and dark', navAria: 'Contents',
+    subT: 'Open data for everyone', navTry: 'Try it', navEp: 'Endpoints', navCode: 'Get started', navDocs: 'Swagger', navContact: 'Contact',
+    h1: 'Prayer times for all of Norway, free to use', lead: 'Pick a place and a month and see what the API answers. Everything is JSON over HTTPS, and you do not need an API key.',
+    ctaDocs: 'Open the Swagger docs', ctaSpec: 'Download the OpenAPI file',
+    place: 'Place', month: 'Month', year: 'Year', method: 'Method', sor: 'South', nord: 'North', copy: 'Copy', copied: 'Copied', copyFail: 'Select the text and copy',
+    tabTable: 'Table', tabJson: 'JSON', date: 'Date', fajr: 'Fajr', sun: 'Sunrise', duhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha',
+    loading: 'Loading …', days: 'days', missing: 'No file for this choice. Earlier years cover fewer places.', failed: 'Could not load. Check your connection and try again.', noSor: 'This place uses the north method',
+    county: 'County', id: 'Id in the address', coord: 'Coordinates', usesMethod: 'Method for the place', mapAlt: 'Map of', placeJson: 'The place as JSON', specialJson: 'Special dates in', monthJson: 'Hijri dates this month',
+    epH: 'Endpoints', epLead: 'All addresses are GET. Click one to try it in Swagger.',
+    gTimes: 'Prayer times', gPlaces: 'Locations and maps', gDates: 'Hijri calendar', gTables: 'Tables',
+    eTimes: 'One place, one month', eLocs: 'All locations', eLoc: 'One location', eMap: 'Map of the place', eSpecial: 'Special dates in a year', eDates: 'All dates in a month', eMapping: 'First day of each Hijri month', eMonths: 'Month names in three languages', eEvents: 'Yearly special dates', eText: 'The agreement text', eManifest: 'What the API holds', tryIt: 'Try it',
+    covH: 'Which years are available', covLead: 'Number of places with prayer times, by year and method.', covSor: 'South method', covNord: 'North method',
+    codeH: 'Get started', codeLead: 'Fetch this month for Oslo and print today’s Maghrib.',
+    n1: 'A place’s own method is in prayer_method: 3 is south, 2 is north.', n2: 'Times are local Norwegian time, with daylight saving already included.', n3: 'An address without a file answers HTTP 404. Check response.ok before you read the JSON.', n4: 'The Hijri dates follow the table decided for Norway. Fetch them again now and then, since a month start can be corrected.',
+    footAbout: 'The Islamic Council Norway (IRN) is an umbrella and interest organisation for Islamic faith communities and organisations in Norway.', orgName: 'Islamic Council Norway', footContactH: 'Get in touch',
+    docsH: 'Swagger documentation', docsLead: 'Open an address, fill in the fields and press “Execute” to see the real answer.', docsLang: 'Language of the documentation', docsFail: 'The documentation could not be loaded.',
+  },
+  ar: {
+    title: 'واجهة المواقيت المفتوحة', brandSub: 'المجلس الإسلامي في النرويج', langAria: 'اللغة', themeAria: 'تبديل الفاتح والداكن', navAria: 'المحتوى',
+    subT: 'بيانات مفتوحة للجميع', navTry: 'جرّب', navEp: 'الروابط', navCode: 'ابدأ الآن', navDocs: 'Swagger', navContact: 'تواصل',
+    h1: 'مواقيت الصلاة لكل النرويج، مجانًا', lead: 'اختر مكانًا وشهرًا وشاهد ما تعيده الواجهة. كل البيانات بصيغة JSON عبر HTTPS، ولا تحتاج إلى مفتاح.',
+    ctaDocs: 'افتح توثيق Swagger', ctaSpec: 'نزّل ملف OpenAPI',
+    place: 'المكان', month: 'الشهر', year: 'السنة', method: 'الطريقة', sor: 'الجنوب', nord: 'الشمال', copy: 'نسخ', copied: 'تم النسخ', copyFail: 'حدّد النص وانسخه',
+    tabTable: 'جدول', tabJson: 'JSON', date: 'التاريخ', fajr: 'الفجر', sun: 'الشروق', duhr: 'الظهر', asr: 'العصر', maghrib: 'المغرب', isha: 'العشاء',
+    loading: 'جارٍ التحميل …', days: 'يومًا', missing: 'لا يوجد ملف لهذا الاختيار. السنوات السابقة تغطي أماكن أقل.', failed: 'تعذّر التحميل. تحقّق من الاتصال وحاول مجددًا.', noSor: 'هذا المكان يتبع طريقة الشمال',
+    county: 'المحافظة', id: 'الرمز في الرابط', coord: 'الإحداثيات', usesMethod: 'طريقة المكان', mapAlt: 'خريطة', placeJson: 'بيانات المكان بصيغة JSON', specialJson: 'المناسبات في', monthJson: 'التواريخ الهجرية لهذا الشهر',
+    epH: 'الروابط', epLead: 'كل الروابط من نوع GET. اضغط أي رابط لتجربته في Swagger.',
+    gTimes: 'المواقيت', gPlaces: 'الأماكن والخرائط', gDates: 'التقويم الهجري', gTables: 'الجداول',
+    eTimes: 'مكان واحد لشهر واحد', eLocs: 'كل الأماكن', eLoc: 'مكان واحد', eMap: 'خريطة المكان', eSpecial: 'مناسبات السنة', eDates: 'كل تواريخ الشهر', eMapping: 'أول يوم من كل شهر هجري', eMonths: 'أسماء الشهور بثلاث لغات', eEvents: 'المناسبات السنوية', eText: 'نص الاتفاقية', eManifest: 'محتوى الواجهة', tryIt: 'جرّب',
+    covH: 'السنوات المتاحة', covLead: 'عدد الأماكن التي لها مواقيت، حسب السنة والطريقة.', covSor: 'طريقة الجنوب', covNord: 'طريقة الشمال',
+    codeH: 'ابدأ الآن', codeLead: 'اجلب مواقيت أوسلو لهذا الشهر واطبع وقت المغرب اليوم.',
+    n1: 'طريقة كل مكان مكتوبة في prayer_method: الرقم 3 للجنوب و2 للشمال.', n2: 'الأوقات بالتوقيت المحلي للنرويج، والتوقيت الصيفي محسوب فيها.', n3: 'الرابط الذي لا ملف له يعيد HTTP 404. تحقّق من response.ok قبل قراءة JSON.', n4: 'التواريخ الهجرية تتبع الجدول المعتمد للنرويج. أعد جلبها من حين لآخر، فقد تُصحَّح بداية شهر.',
+    footAbout: 'المجلس الإسلامي في النرويج (IRN) منظمة مظلّة تمثّل الجماعات والمنظمات الإسلامية في النرويج وترعى مصالحها.', orgName: 'المجلس الإسلامي في النرويج', footContactH: 'تواصل معنا',
+    docsH: 'توثيق Swagger', docsLead: 'افتح أي رابط، واملأ الحقول واضغط «Execute» لترى الجواب الفعلي.', docsLang: 'لغة التوثيق', docsFail: 'تعذّر تحميل التوثيق.',
+  },
+};
+// Norske tekster som bare finnes i skriptet, ikke i HTML-en.
+T.nb = { title: 'Bønnetid Open API', copied: 'Kopiert', copyFail: 'Merk teksten og kopier', loading: 'Henter …', days: 'dager', missing: 'Ingen fil for dette valget. Tidligere år dekker færre steder.', failed: 'Kunne ikke hente dataene. Sjekk nettet og prøv igjen.', noSor: 'Stedet bruker nord-metoden', sor: 'Sør', nord: 'Nord', date: 'Dato', fajr: 'Fajr', sun: 'Soloppgang', duhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha', mapAlt: 'Kart over', specialJson: 'Merkedager i', docsFail: 'Dokumentasjonen kunne ikke lastes.' };

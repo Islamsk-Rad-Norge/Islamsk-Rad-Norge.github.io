@@ -1,0 +1,58 @@
+[
+ {
+  "gregorian_date": "2020-08-20",
+  "hijri_month_text": "Muharram",
+  "hijri_date": "1442-1-1",
+  "special_date_name": "Muharram – Islamsk Nyttår",
+  "special_date_name_en": "Muharram – Islamic new year",
+  "special_date_name_ar": "محرّم – رأس السنة الهجرية"
+ },
+ {
+  "gregorian_date": "2020-08-29",
+  "hijri_month_text": "Muharram",
+  "hijri_date": "1442-1-10",
+  "special_date_name": "10. MUHARRAM – AASHARA",
+  "special_date_name_en": "10. MUHARRAM – AASHARA",
+  "special_date_name_ar": "١٠ محرّم – عاشوراء"
+ },
+ {
+  "gregorian_date": "2020-09-18",
+  "hijri_month_text": "Safar",
+  "hijri_date": "1442-2-1",
+  "special_date_name": "Safar",
+  "special_date_name_en": "Safar",
+  "special_date_name_ar": "صفر"
+ },
+ {
+  "gregorian_date": "2020-10-18",
+  "hijri_month_text": "Rabi al-Awal",
+  "hijri_date": "1442-3-1",
+  "special_date_name": "Rabi al-Awal",
+  "special_date_name_en": "Rabi al-Awal",
+  "special_date_name_ar": "ربيع الأول"
+ },
+ {
+  "gregorian_date": "2020-10-29",
+  "hijri_month_text": "Rabi al-Awal",
+  "hijri_date": "1442-3-12",
+  "special_date_name": "12. Rabi al-Awal – Mawlid an-Nabi (Profetens fødselsdag)",
+  "special_date_name_en": "12. Rabi al-Awal – Mawlid an-Nabi (The Prophet's Birthday)",
+  "special_date_name_ar": "١٢. ربيع الأول – المولد النبوي (ميلاد النبي)"
+ },
+ {
+  "gregorian_date": "2020-11-16",
+  "hijri_month_text": "Rabi at-thani",
+  "hijri_date": "1442-4-1",
+  "special_date_name": "Rabi at-thani",
+  "special_date_name_en": "Rabi at-thani",
+  "special_date_name_ar": "ربيع الآخر"
+ },
+ {
+  "gregorian_date": "2020-12-16",
+  "hijri_month_text": "Jumadi al-Awwal",
+  "hijri_date": "1442-5-1",
+  "special_date_name": "Jumadi al-Awwal",
+  "special_date_name_en": "Jumadi al-Awwal",
+  "special_date_name_ar": "جمادى الأولى"
+ }
+]

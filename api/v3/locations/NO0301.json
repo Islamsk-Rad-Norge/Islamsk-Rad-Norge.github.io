@@ -1,0 +1,19 @@
+{
+ "location_iso": "NO0301",
+ "location_name": "Oslo",
+ "lat_n_s": 59.972397,
+ "long_e_w": 10.775729,
+ "location_info": "Oslo",
+ "fylke_name": "03 - Oslo",
+ "kommune_name": "Oslo",
+ "country_name": null,
+ "location_map": null,
+ "kommune_no": "0301",
+ "asr_method": "0",
+ "prayer_method": 3,
+ "extremeperiod_start": null,
+ "extremeperiod_end": null,
+ "extremeperiod_startdate": null,
+ "extremeperiod_enddate": null,
+ "height": null
+}

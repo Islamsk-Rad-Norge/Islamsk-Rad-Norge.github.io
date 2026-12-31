@@ -1,0 +1,60 @@
+{
+ "hijri_yearly_events": [
+  {
+   "hijri_date_month": 1,
+   "hijri_date_day": 10,
+   "no": "10. MUHARRAM – AASHARA",
+   "en": "10. MUHARRAM – AASHARA",
+   "ar": "١٠ محرّم – عاشوراء"
+  },
+  {
+   "hijri_date_month": 3,
+   "hijri_date_day": 12,
+   "no": "12. Rabi al-Awal – Mawlid an-Nabi (Profetens fødselsdag)",
+   "en": "12. Rabi al-Awal – Mawlid an-Nabi (The Prophet's Birthday)",
+   "ar": "١٢. ربيع الأول – المولد النبوي (ميلاد النبي)"
+  },
+  {
+   "hijri_date_month": 7,
+   "hijri_date_day": 27,
+   "no": "27. Rajab – Isra og miraj-natten",
+   "en": "27. Rajab – The Night of Isra and Mi'raj",
+   "ar": "٢٧. رجب – ليلة الإسراء والمعراج"
+  },
+  {
+   "hijri_date_month": 8,
+   "hijri_date_day": 15,
+   "no": "15. Sha'ban – Laylat-ul-Bara'ah (Tilgivelsesnatten)",
+   "en": "15. Sha'ban – Laylat-ul-Bara'ah (Night of Forgiveness)",
+   "ar": "١٥. شعبان – ليلة البراءة (ليلة المغفرة)"
+  },
+  {
+   "hijri_date_month": 9,
+   "hijri_date_day": 21,
+   "no": "21. Ramadan – Siste Ashra (3. Ashra)",
+   "en": "21. Ramadan – Last Ashra (3rd Ashra)",
+   "ar": "٢١. رمضان – العشرة الأخيرة (العشرة الثالثة)"
+  },
+  {
+   "hijri_date_month": 9,
+   "hijri_date_day": 27,
+   "no": "27. Ramadan – Laylat-ul-Qadr (Skjebnenatten – høyest sannsynlig)",
+   "en": "27. Ramadan – Laylat-ul-Qadr (Night of Decree – most likely)",
+   "ar": "٢٧. رمضان – ليلة القدر (ليلة القضاء والقدر – مرجّحة جدًا)"
+  },
+  {
+   "hijri_date_month": 12,
+   "hijri_date_day": 9,
+   "no": "9. Dhul-Hijja – Arafah",
+   "en": "9. Dhul-Hijja – Arafah",
+   "ar": "٩. ذو الحجة – عرفة"
+  },
+  {
+   "hijri_date_month": 12,
+   "hijri_date_day": 10,
+   "no": "10. Dhul-Hijja – Eid al-Adha",
+   "en": "10. Dhul-Hijja – Eid al-Adha",
+   "ar": "١٠. ذو الحجة – عيد الأضحى"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+/* Gir Swagger UI samme uttrykk som resten av nettstedet. */
+.docs{padding-block:1.9rem 2rem}
+.docs .seg{background:var(--acc-l);margin-top:1rem}
+.docs .seg button[aria-pressed=true]{background:#0d4740;color:#fff}
+.swagger-ui :not(code,pre,pre *,code *,.opblock-summary-path,.opblock-summary-path *,textarea){font-family:var(--font)!important}
+.swagger-ui .info a{color:var(--acc)}
+.swagger-ui :is(.markdown,.renderedMarkdown) code{color:#0d4740;background:#e3f5f2}
+.swagger-ui .wrapper{max-width:none;padding:0}
+.swagger-ui .info{margin:1.2rem 0}
+.swagger-ui .info hgroup.main{display:none}
+.swagger-ui .scheme-container{display:none}
+.swagger-ui .opblock-tag{border-color:var(--line-2);font-size:1.3rem}
+.swagger-ui .opblock.opblock-get{background:var(--surface);border:1px solid var(--line-2);border-radius:12px;box-shadow:none;overflow:hidden}
+.swagger-ui .opblock.opblock-get .opblock-summary{border-color:var(--line)}
+.swagger-ui .opblock.opblock-get .opblock-summary-method{background:#147064;border-radius:8px;text-shadow:none}
+.swagger-ui .opblock.opblock-get .tab-header .tab-item.active h4 span:after{background:#147064}
+.swagger-ui .opblock .opblock-section-header{background:var(--acc-l);box-shadow:none}
+.swagger-ui .btn{border-radius:999px;box-shadow:none}
+.swagger-ui .btn.execute{background:#147064;border-color:#147064}
+.swagger-ui .opblock-body pre.microlight,.swagger-ui .highlight-code>.microlight{background:#04201c!important;border-radius:10px}
+.swagger-ui section.models{border-color:var(--line-2);border-radius:12px}
+.swagger-ui .opblock-summary-path{overflow-wrap:anywhere;word-break:normal}
+#swagger-ui{--font:"Schibsted Grotesk","Segoe UI",system-ui,sans-serif;margin-top:1rem}
+[data-theme=natt] #swagger-ui{--acc:#147064;background:#eef3f2;color-scheme:light;border-radius:16px;padding:1rem 1.25rem;--surface:#fff;--acc-l:#e3f5f2;--line:#e0e7e5;--line-2:#c6d1ce}
+@media (max-width:640px){.swagger-ui .opblock .opblock-summary-description{display:none}.swagger-ui .parameters-col_name{width:auto;min-width:110px}[data-theme=natt] #swagger-ui{padding:.6rem}}
